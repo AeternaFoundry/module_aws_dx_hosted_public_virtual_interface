@@ -46,6 +46,10 @@ output "dx_hosted_public_virtual_interfaces_owner_account_id" {
   description = "Map of owner_account_id values across all dx_hosted_public_virtual_interfaces, keyed the same as var.dx_hosted_public_virtual_interfaces"
   value       = { for k, v in aws_dx_hosted_public_virtual_interface.dx_hosted_public_virtual_interfaces : k => v.owner_account_id if v.owner_account_id != null && length(v.owner_account_id) > 0 }
 }
+output "dx_hosted_public_virtual_interfaces_rate_limit" {
+  description = "Map of rate_limit values across all dx_hosted_public_virtual_interfaces, keyed the same as var.dx_hosted_public_virtual_interfaces"
+  value       = { for k, v in aws_dx_hosted_public_virtual_interface.dx_hosted_public_virtual_interfaces : k => v.rate_limit if v.rate_limit != null && length(v.rate_limit) > 0 }
+}
 output "dx_hosted_public_virtual_interfaces_region" {
   description = "Map of region values across all dx_hosted_public_virtual_interfaces, keyed the same as var.dx_hosted_public_virtual_interfaces"
   value       = { for k, v in aws_dx_hosted_public_virtual_interface.dx_hosted_public_virtual_interfaces : k => v.region if v.region != null && length(v.region) > 0 }

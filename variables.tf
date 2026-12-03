@@ -13,6 +13,7 @@ Optional:
     - amazon_address
     - bgp_auth_key
     - customer_address
+    - rate_limit
     - region
 EOT
 
@@ -27,6 +28,7 @@ EOT
     amazon_address        = optional(string)
     bgp_auth_key          = optional(string)
     customer_address      = optional(string)
+    rate_limit            = optional(string)
     region                = optional(string)
   }))
   validation {
