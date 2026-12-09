@@ -13,5 +13,13 @@ resource "aws_dx_hosted_public_virtual_interface" "dx_hosted_public_virtual_inte
   customer_address      = each.value.customer_address
   rate_limit            = each.value.rate_limit
   region                = each.value.region
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
